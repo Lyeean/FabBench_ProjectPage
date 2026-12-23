@@ -637,10 +637,10 @@ section>p:not(.caption):not(#observation){font-size:15px}
 /* Project resources */
 .links{flex-wrap:wrap;gap:8px}
 .links a{min-height:48px;padding:8px 12px;justify-content:center}
-@media(max-width:980px) and (min-width:801px),(max-width:510px){
+@media(max-width:1160px) and (min-width:801px),(max-width:560px){
 .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .links a{font-size:12px;padding:6px 3px;gap:4px}
-.links a:last-child{grid-column:1/-1}
+
 }
 .metrics + .revealTitle{margin-top:32px}
 @media(min-width:801px) and (max-width:850px){#contents{gap:9px;font-size:11px}}
