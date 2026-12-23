@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FabBench · ICLR 2027</title>
+<meta name="description" content="Explore simulated resist profiles and generated SEM images across exposure dose, defocus and illumination in FabBench.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=36">
+<script src="trends.js?v=17" defer></script>
+<script src="app.js?v=21" defer></script>
+<script src="lithography.js?v=28" defer></script>
+<script src="profile.js?v=21" defer></script>
+<script src="construction.js?v=24" defer></script>
+<script src="scores.js?v=26" defer></script>
+<script src="results.js?v=34" defer></script>
+<script src="assets/examples/cases.js" defer></script>
+<script src="composition.js?v=2" defer></script>
+</head>
+<body id="top">
+<nav aria-label="Contents"><div class="wrap">
+<a class="brand" href="#top"><img src="mark.svg" width="26" alt="">FabBench</a>
+<button id="menu" aria-expanded="false" aria-controls="contents">Contents ☰</button>
+<div id="contents">
+<a href="#explorer">Process Explorer</a><a href="#construction">Dataset Construction</a><a href="#composition">Dataset Composition</a><a href="#evaluation">Evaluation</a><a href="#results">Model Comparison</a>
+</div>
+<a class="paper" href="FabBench.pdf" target="_blank">Paper ↗</a>
+</div></nav>
+<header>
+<div class="wrap intro">
+<div class="heroCopy">
+<strong class="venue">ICLR 2027</strong>
+<h1>Fab<span>Bench</span><small>A Fabrication-Informed Benchmark for SEM-Domain Process Conditioned Lithography Models</small></h1>
+<div class="byline">
+<div class="authors">
+<span>Fang Yu<sup>1</sup></span>
+<span>Xinyuan Chen<sup>2</sup></span>
+<span>Yaohui Wang<sup>2</sup></span>
+<span>Yue Lu<sup>1,†</sup></span>
+</div>
+<div class="affiliations">
+<div><sup>1</sup> <a href="https://www.ecnu.edu.cn/" target="_blank" rel="noopener">East China Normal University</a></div>
+<div><sup>2</sup> <a href="https://www.shlab.org.cn/" target="_blank" rel="noopener">Shanghai Artificial Intelligence Laboratory</a></div>
+</div>
+<div class="credits"><span><sup>*</sup> Work done during internship at Shanghai AI Laboratory.</span> <span><sup>†</sup> Corresponding author.</span></div>
+</div>
+<div class="totals"><a href="#composition"><b>547,348</b> triplets</a><a href="#composition"><b>611</b> masks</a><a href="#results"><b>8</b> models</a></div>
+<div class="links"><a href="FabBench.pdf" target="_blank"><svg width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1H12L17 6V19H4Z M11 1V7H17 M7 11H14 M7 15H12"/></svg>Paper ↗</a>
+<a href="https://huggingface.co/datasets/Lyeeann/FabBench" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="10" fill="#ffcf4a"/><path d="M7 9q1-2 2 0m6 0q1-2 2 0" fill="none" stroke="#513d2d" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12q4 1 8 0c-1 5-7 5-8 0" fill="#513d2d"/><g fill="#ffdb69" stroke="#d68d29" stroke-width=".8"><path id="hugPalm" d="M2 16q-2-5 1-2l2 2q-2-6 1-3l3 5q4-1 1 2-5 5-9-2-1-2 1-2Z"/><use href="#hugPalm" transform="translate(24 0) scale(-1 1)"/></g></svg> Hugging Face ↗</a>
+<a href="#composition">Explore the dataset ↓</a></div>
+</div>
+<figure class="wafer">
+<div class="sampleDisc">
+<img src="assets/examples/cell11193-metal.webp" alt="Rendered SEM for MetalSet cell11193">
+<img src="assets/examples/cell11193.png" alt="Mask for the same cell">
+<span aria-hidden="true"></span>
+<input id="wipe" type="range" min="0" max="100" value="46" aria-label="Drag to compare the mask and rendered SEM">
+</div>
+<figcaption>Mask <b>↔</b> Predict SEM</figcaption>
+</figure>
+</div>
+</header>
+<main class="wrap">
+<section id="explorer">
+<div class="row"><h2>Process Explorer</h2>
+<div class="tabs" role="group" aria-label="Vary one process parameter">
+<button aria-pressed="true">Exposure dose</button><button aria-pressed="false">Defocus</button><button aria-pressed="false">Source</button>
+</div></div>
+<p>Change one exposure setting at a time. Watch how the resist profile changes and where those changes appear in the generated SEM.</p>
+<div class="viewer">
+<div class="display">
+<div class="settings">
+<h4>Process inputs <small id="family">MetalSet</small></h4>
+<label><img id="mask" src="assets/cell11193.png" alt="Input mask"><select id="pattern" aria-label="Input mask"><optgroup label="MetalSet"><option value="cell11193">cell11193</option><option value="cell10541">cell10541</option><option value="cell11214">cell11214</option><option value="cell10381">cell10381</option><option value="cell10004">cell10004</option></optgroup><optgroup label="TestPattern"><option value="7">Split corners</option><option value="0">Corner routing</option><option value="1">Zigzag lines</option><option value="2">Contact array</option><option value="5">U-shaped line</option></optgroup></select></label>
+<div data-param="source"><img id="sourceImage" src="assets/construction/0.17.png" alt="Quadrupole source"><span>Source <strong id="sourceValue">0.17</strong></span></div>
+<div data-param="focus"><svg viewBox="0 0 50 36"><path d="M3 4Q25 15 47 4 M4 7L46 31 M46 7L4 31" stroke="#8fb2ff" fill="none"/><path id="plane" d="M2 19H48" stroke="#54dfcb" stroke-width="3"/></svg><span>Defocus <strong id="focusValue">0 nm</strong></span></div>
+<div data-param="dose"><svg viewBox="0 0 50 36"><path stroke="#8ba0bc" d="M5 32H45"/><g id="bars" fill="#f7b660"></g></svg><span>Dose <strong id="doseValue">16 mJ/cm²</strong><select hidden id="focusDose" aria-label="Fixed exposure dose for defocus"><option value="16">16 mJ/cm²</option><option value="25">25 mJ/cm²</option></select></span></div>
+</div>
+<div id="lithography">
+<h4>Lithography schematic</h4>
+<div class="drawing">
+<svg viewBox="-12 -82 307 202" role="img" aria-label="Animated cross section of positive photoresist on a wafer. Green marks the top interface and orange marks the bottom interface. Deep UV exposure creates acid in the center. Baking changes its solubility and development opens a trench.">
+<defs>
+<linearGradient id="beam" x2="0" y2="1"><stop stop-color="#8c73ff" stop-opacity="0"/><stop offset="1" stop-color="#9073ff" stop-opacity=".7"/></linearGradient>
+<linearGradient id="base" x2="0" y2="1"><stop stop-color="#c9cdd1"/><stop offset="1" stop-color="#a4a5a7"/></linearGradient>
+<clipPath id="unwashed"><rect id="remaining" width="283" height="85"/></clipPath>
+</defs>
+<rect y="85" width="283" height="25" rx="1" fill="url(#base)"/>
+<text x="141.5" y="101">Wafer</text>
+<rect width="283" height="85" fill="#c9dbcb"/>
+<rect id="exposed" x="97" width="76" height="85" fill="#e6dfed"/>
+<rect id="baked" x="97" width="76" height="85" fill="#f3d7ae"/>
+<g id="molecules"></g>
+<g id="reacting" clip-path="url(#unwashed)"></g>
+<g aria-hidden="true">
+<path class="resistTop" d="M0 0H97V7H0Z M173 0H283V7H173Z"/>
+<path class="resistBottom" d="M0 78H97V85H0Z M173 78H283V85H173Z"/>
+<g clip-path="url(#unwashed)">
+<rect class="resistTop" x="97" width="76" height="7"/>
+<rect class="resistBottom" x="97" y="78" width="76" height="7"/>
+</g>
+</g>
+<g id="light">
+<text x="135" y="-65">DUV light</text>
+<path d="M0 -57H283V-20H0Z M97 -17H173V85H97Z" fill="url(#beam)"/>
+<path d="M0 -20H97 M173 -20H283" stroke="#64665e" stroke-width="6"/>
+<path id="rays" stroke="#ad9aff" stroke-width="2" stroke-dasharray="10 7" d="M46 -56V-25 M135 -56V54 M230 -56V-25"/>
+</g>
+<g id="heat" fill="none" stroke="#ffab65" stroke-width="3" stroke-linecap="round">
+<text x="135" y="-62" stroke="none">Heat</text>
+<path id="waves" d="M108 -12q7 -7 0 -15t0 -15 M135 -12q7 -7 0 -15t0 -15 M162 -12q7 -7 0 -15t0 -15"/>
+</g>
+<g id="wash">
+<text x="135" y="-61">Developer</text>
+<path id="fluid" fill="#a6e5e0"/>
+<path id="surface" fill="none" stroke="#148f92" stroke-width="1.5"/>
+</g>
+<g id="initial"><text x="141" y="-36">Photoresist film</text><path stroke="#507d69" d="M141 -29V-7"/></g>
+</svg>
+</div>
+<div class="steps" aria-label="View a lithography stage">
+<button>Coat</button><button>Expose</button><button>Bake</button><button>Develop</button>
+</div>
+</div>
+<div class="pair"><video muted loop playsinline preload="auto" poster="assets/cell11193-dose.jpg?v=21" aria-label="Resist profile on the left and generated SEM on the right"></video>
+<b>Resist profile</b><b>Generated SEM</b>
+<div id="lessonTitle"></div>
+<i class="transfer" aria-hidden="true">→</i><div class="legend">Top <span></span>Bottom</div>
+</div>
+</div>
+
+<div class="controls">
+<button id="play" aria-label="Play"></button>
+<output></output>
+<div class="track"><input aria-label="Process parameter" type="range" min="0" max="10" value="2"><div id="ticks"></div></div>
+<button id="captions" aria-pressed="true" aria-controls="lessonTitle" aria-label="SEM captions" title="Toggle SEM captions">CC</button>
+<select aria-label="Playback speed" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+</div>
+
+<div class="explain"><strong id="stageTitle"></strong><span id="stageInfo"></span></div>
+<div class="lesson">
+<div><h3>Reading the SEM</h3><p id="lessonText"></p><p id="takeaway"></p></div>
+<div class="trace"><div><strong id="measure"></strong><span id="reading"></span></div>
+<div id="curve"></div>
+</div></div>
+<p id="observation"></p>
+</section>
+<section id="construction">
+<div class="row"><h2>Dataset Construction</h2><a class="detail" href="assets/data_pipeline.jpg" target="_blank">View paper figure ↗</a></div>
+<p>Follow MetalSet <strong>cell10004</strong> from hotspot selection to a rendered SEM image. The loop alternates between two exposure doses at 0 nm defocus and a quadrupole pole radius of 0.17.</p>
+<div class="pipeline">
+<div class="flowHead"><div id="doseChoice" role="group" aria-label="Construction dose"><button data-dose="25">25 mJ/cm²</button><button data-dose="19">19 mJ/cm²</button></div>
+<span>Top <i></i> Bottom</span></div>
+<div id="flowSteps"></div>
+<input id="flowTime" type="range" min="0" max="1000" value="0" aria-label="Construction timeline">
+<div class="howControls">
+<button id="pipelinePlay" aria-label="Pause construction"></button>
+<div><strong id="phaseTitle"></strong><p id="phaseText"></p></div>
+<label id="compare">Resist / SEM<input type="range" min="0" max="100" value="100" aria-label="SEM reveal in the rendering column"></label>
+</div>
+</div>
+<p class="caption">The layout search and neural network are schematic. The 3D view interpolates between simulated top and bottom contours. The final overhead view shows the original contours aligned to the SEM.</p>
+</section>
+<section id="composition">
+<h2>Dataset Composition</h2>
+<p>FabBench contains <strong>547,348 triplets across 611 masks</strong>. Starting with TestPattern, the three out-of-distribution splits change the mask layout, the process settings or the illumination family.</p>
+<div id="splitGallery">
+<div class="sampleTools">
+<strong id="caseTitle"></strong>
+<div><button id="prevCase" aria-label="Previous case">←</button><span id="caseIndex"></span><button id="nextCase" aria-label="Next case">→</button><button id="randomCase">Shuffle</button><button id="cycleCases">Pause</button></div>
+</div>
+<div id="splitSteps" role="group" aria-label="Dataset animation stages"></div>
+<div id="splitMap">
+<div class="ringPanel">
+<svg id="splitRing" viewBox="0 0 400 470" role="group" aria-label="TestPattern ID and three kinds of distribution shift"></svg>
+</div>
+</div>
+<div id="splitExplanation"><strong></strong><span></span></div>
+<p class="caseHint">Select any example to enlarge its mask and SEM. As in <a href="FabBench.pdf#page=2" target="_blank">Figure 1(b) ↗</a>, the sectors identify the three shifts. Their sizes are schematic.</p>
+</div>
+<dialog id="caseZoom" aria-labelledby="zoomName">
+<div class="sampleTools"><strong id="zoomName"></strong><button id="closeCase" aria-label="Close enlarged case">✕</button></div>
+<div id="zoomMedia"></div>
+<p id="zoomDetail"></p>
+</dialog>
+<details class="splitDetails"><summary>Dataset counts and process settings</summary>
+<div class="scroll"><table class="splits">
+<thead><tr><th>Split</th><th>Masks</th><th>Illumination</th><th>Focus × dose</th><th>Triplets</th></tr></thead>
+<tbody>
+<tr><th>ID</th><td>111 TestPattern</td><td>9 quadrupoles</td><td>9 × 11 grid</td><td>98,851</td></tr>
+<tr><th>Mask-OOD</th><td>500 MetalSet</td><td>9 quadrupoles</td><td>9 × 11 grid</td><td>445,500</td></tr>
+<tr><th>Process-OOD</th><td>111 TestPattern</td><td>1 quadrupole</td><td>17 extreme settings</td><td>1,887</td></tr>
+<tr><th>Source-OOD</th><td>111 TestPattern</td><td>1 quasar</td><td>10 settings</td><td>1,110</td></tr>
+</tbody></table></div>
+<p class="caption">ID includes training and held-out samples after invalid simulations are removed. The three out-of-distribution splits test unseen mask layouts, extreme process conditions and a new illumination family.</p></details>
+</section>
+<section id="evaluation">
+<h2>Evaluation</h2>
+<div class="row measureHead"><h3>How FabBench measures predictions</h3><button id="measurePlay" aria-pressed="true">Pause animation</button></div>
+<div class="metrics"><article><h4>Image fidelity</h4><p>How closely does the SEM texture match?</p><div class="measurePair"><figure><div><img src="assets/evaluation/0-0.png" alt="Target SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><rect class="scanPatch" x="0" y="0" width="24" height="24" rx="3"/></svg></div><figcaption>Target</figcaption></figure><figure><div><img src="assets/evaluation/0-2.png" alt="RFNO SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><rect class="scanPatch" x="0" y="0" width="24" height="24" rx="3"/></svg></div><figcaption>RFNO</figcaption></figure></div><strong>PSNR ↑ · LPIPS ↓ · FID ↓</strong></article>
+<article><h4>Local geometry</h4><p>Does the printed linewidth match?</p><div class="measurePair"><figure><div><img src="assets/evaluation/0-0.png" alt="Target SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="measureLine" pathLength="1" d="M50 6V94"/></svg></div><figcaption>Target</figcaption></figure><figure><div><img src="assets/evaluation/0-1.png" alt="LMLitho SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="measureLine" pathLength="1" d="M50 6V44"/></svg></div><figcaption>LMLitho</figcaption></figure></div><strong>Dice ↑ · Boundary IoU ↑ · EPE ↓ · CD error ↓</strong></article>
+<article><h4>Defect detection</h4><p>Did separate features merge?</p><div class="measurePair"><figure><div><img src="assets/evaluation/1-0.png" alt="Target SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse class="inspectGap" cx="40" cy="59" rx="18" ry="28"/></svg></div><figcaption>Target</figcaption></figure><figure><div><img src="assets/evaluation/1-1.png" alt="Transformer SEM contour"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse class="inspectGap" cx="40" cy="59" rx="18" ry="28"/></svg></div><figcaption>Transformer</figcaption></figure></div><strong>Defect status F1 ↑ · Defect type F1 ↑</strong></article>
+</div>
+<h3 class="revealTitle">What the benchmark reveals</h3>
+<div class="findings">
+<article>
+<div class="findingHead"><b>01</b><h3>Similar overlap can hide a 5.9× difference in linewidth error</h3><span>Process-OOD</span></div>
+<div class="findingBody">
+<div class="findingData">
+<p>SD-Adapter and MFNO have nearly identical Dice scores, yet their mean CD errors differ by 45.68 nm.</p>
+<a href="#results" data-find="Process-OOD" data-metric="6">Compare CD errors ↓</a>
+</div>
+<div class="scopeRow gaugeExample">
+<div class="scopeImages"></div>
+<p><a href="FabBench.pdf#page=10" target="_blank">Figure 5 ↗</a> The red CD gauge in LMLitho is less than half the target length.</p>
+</div>
+</div>
+</article>
+<article>
+<div class="findingHead"><b>02</b><h3>The best edge placement can still miss local widths</h3><span>Mask-OOD</span></div>
+<div class="findingBody">
+<div class="findingData">
+<p>SD-Adapter places edges most accurately on average. At the linewidth gauge, Pix2Pix cuts the mean error by 59%.</p>
+<a href="#results" data-find="Mask-OOD" data-metric="5">Compare edge errors ↓</a>
+</div>
+<div class="widthChart"></div>
+</div>
+</article>
+<article>
+<div class="findingHead"><b>03</b><h3>New illumination cuts the best defect-type macro F1 by 74%</h3><span>Process-OOD &amp; Source-OOD</span></div>
+<div class="findingBody">
+<div class="findingData">
+<p>Even the best model struggles to identify defect types under unseen process settings or illumination.</p>
+<a href="#results" data-find="Source-OOD" data-metric="8">Compare defect scores ↓</a>
+</div>
+<div class="scopeRow bridgeExample">
+<div class="scopeImages"></div>
+<p><a href="FabBench.pdf#page=10" target="_blank">Figure 5 ↗</a> The Transformer predicts a bridge outside the red gauge.</p>
+</div>
+</div>
+</article>
+<article id="tradeoffs">
+<div class="findingHead"><b>04</b><h3>Model families lead on different metrics as conditions change</h3>
+<label>Split <select id="tradeSplit"></select></label></div>
+<p id="familyFinding" aria-live="polite"></p>
+<div id="familySummary"></div>
+<div class="familyFoot"><span>Mean rank across models and metrics in each category · Further left is better (1–8).</span>
+<button id="metricToggle" aria-expanded="false" aria-controls="metricDetail">Explore individual metrics</button></div>
+<div id="metricDetail" hidden>
+<div class="axisPick"><label>X <select id="xAxis"></select></label><label>Y <select id="yAxis"></select></label></div>
+<div class="tradeGrid"><div id="scatter"></div><div id="families"></div></div>
+<div id="insight" aria-live="polite"></div>
+</div>
+</article>
+</div>
+</section>
+<section id="results">
+<h2 class="resultHead">Model Comparison</h2>
+<div id="resultsPanel">
+<div id="splitPicker" role="group" aria-label="Model comparison dataset"></div>
+<div class="overview">
+<div id="radar"></div>
+<div class="rankSide">
+<h3>Model profiles</h3>
+<p>Each ring represents one rank among all models in this split. The outer ring is best. Ties share a rank.</p>
+<div class="rankHeader"><strong>Show on radar</strong><select id="inspect" aria-label="Inspect metric values"></select></div>
+<div id="legend" role="group" aria-label="Models on radar"></div>
+</div>
+</div>
+<div class="allMeasures"><h3>All metrics</h3>
+<p>Each column runs from zero to its largest value. Select a column to inspect the scores in Model profiles. Green marks the best result. Higher is better for ↑ and lower for ↓.</p>
+<div id="matrix" tabindex="0" role="region" aria-label="All models and scores"></div>
+</div>
+<p class="chartNote"></p>
+</div>
+</section>
+<footer class="row"><a href="FabBench.pdf" target="_blank">Fabbench</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body></html>
