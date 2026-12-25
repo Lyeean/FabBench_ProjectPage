@@ -199,16 +199,6 @@ h4{font-size:12px}
 #radar text{font-size:18px}
 }
 
-.lesson{display:grid;grid-template-columns:1.25fr 1fr;gap:4%;align-items:center;border-block:1px solid var(--line);margin:24px 0 12px;padding:20px 0}
-.lesson h3{margin:0;font-size:22px;line-height:1.3}
-.lesson p{font-size:15px;margin:9px 0 0}
-#takeaway{color:var(--teal);font-weight:700}
-.trace{background:#eef6f5;border-radius:12px;padding:14px 16px 8px}
-.trace>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:14px}
-#reading{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
-#curve svg{display:block;width:100%;font:12px Manrope,Arial;fill:#45596b;cursor:pointer}
-#curve circle{fill:var(--teal);stroke:white;stroke-width:1.5}
-#curve circle[r="7"]{fill:#e1672d;stroke-width:2.5}
 .pipeline{border-radius:16px;background:#101825;overflow:hidden;color:#fff}
 #flowSteps{display:grid;grid-template-columns:repeat(5,1fr)}
 .phase{position:relative;min-width:0;border-right:1px solid #2d3949}
@@ -247,7 +237,6 @@ h4{font-size:12px}
 .phase figcaption{font-size:11px}
 }
 @media(max-width:800px){
-.lesson{grid-template-columns:1fr;gap:14px}
 #flowSteps{grid-template-columns:repeat(5,minmax(164px,1fr));overflow-x:auto;scrollbar-width:thin;scrollbar-color:#456278 #101825}
 .phase figure{padding:6px 4px 0}
 .phase button{padding:10px 0}
@@ -258,8 +247,6 @@ h4{font-size:12px}
 }
 @media(max-width:500px){
 
-.trace{padding:10px 6px}
-.trace>div:first-child{font-size:12px;padding:0 6px}
 
 .phase button{font-size:11px}
 }
@@ -419,7 +406,11 @@ h4{font-size:12px}
 nav{background:#fffefaf5;backdrop-filter:blur(12px)}
 #contents a{position:relative}
 #contents .active:after{content:"";position:absolute;inset:auto 0 -8px;height:3px;background:#cd926c;border-radius:2px}
-header{background:radial-gradient(ellipse at 83% 48%,#e5eadd88,transparent 47%),linear-gradient(120deg,#f8f3eb,#faf9f6);padding:clamp(32px,4vw,60px) 0;text-align:left;border-bottom:1px solid var(--line);margin-bottom:54px}
+header{
+  background:linear-gradient(100deg,#faf9f6ed 10%,#faf9f6e6 44%,#faf9f69e 80%),
+    #faf9f6 url(assets/fab-cleanroom.webp) center / cover no-repeat;
+  padding:clamp(32px,4vw,60px) 0;text-align:left;border-bottom:1px solid var(--line);margin-bottom:54px
+}
 .intro{display:grid;grid-template-columns:1.45fr 1fr;gap:5%;align-items:center}
 .venue{color:#805538;font-weight:800;letter-spacing:.16em}
 .venue:before{width:35px;height:9px;border-radius:2px;background:linear-gradient(90deg,#cbb9a6 21%,transparent 21% 26%,#98ac90 26% 47%,transparent 47% 53%,#e3a483 53% 74%,transparent 74% 79%,#deb14c 79%)}
@@ -471,6 +462,10 @@ h2:before{display:inline-grid;place-items:center;background:var(--tone,var(--san
 #results{--tone:var(--sage)}
 h2 span{font-size:.68em;font-style:italic;color:#166486;letter-spacing:-.02em;font-weight:650;padding-left:16px}
 section>p:not(.caption):not(#observation){font-size:17px;margin:14px 0 22px;max-width:990px}
+#explorer>p:first-of-type{max-width:none}
+@media(min-width:801px){
+#explorer>p:first-of-type{font-size:min(17px,1.36vw);white-space:nowrap}
+}
 :is(button,a,select,input):focus-visible{outline:3px solid #b3734f;outline-offset:3px}
 .viewer,.pipeline,#splitGallery,#resultsPanel{border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #51463608;background:white;color:var(--ink)}
 /* Workbench */
@@ -500,9 +495,7 @@ input{accent-color:var(--teal)}
 .steps button[aria-pressed=true]:after,.phase.active button:after,#flowTime::-webkit-slider-thumb{background:var(--teal)}
 #flowTime{background:linear-gradient(90deg,var(--teal) var(--elapsed),var(--sage) var(--elapsed))}
 .explain{padding:6px 14px;border-left:4px solid #e3a483}
-.lesson{padding:20px 0;border:0;margin:12px 0}
-.lesson h3,.rankSide h3,.allMeasures h3{color:#166486;font-style:italic}
-.trace{background:#eff3eb}
+.rankSide h3,.allMeasures h3{color:#166486;font-style:italic}
 .phase{background:white;border-color:var(--line)}
 .phase button,.phase figcaption,.phase button span{background:transparent;color:#605f56}
 .phase button{border-block:1px solid var(--line);background:var(--paper)}
@@ -537,7 +530,7 @@ input{accent-color:var(--teal)}
 
 @media(max-width:800px){
 #contents .active:after{display:none}
-header{text-align:center;margin-bottom:34px}
+header{text-align:center;margin-bottom:34px;background-image:linear-gradient(#faf9f6eb 50%,#faf9f6a6),url(assets/fab-cleanroom.webp)}
 .intro{grid-template-columns:1fr;gap:22px}
 .links,.totals{justify-content:center}
 .wafer{width:min(80%,300px);margin:auto}
@@ -697,7 +690,6 @@ section>p:not(.caption):not(#observation){font-size:15px}
 .miniBars em{background:#55735d}
 .miniBars b{text-align:right;font-variant-numeric:tabular-nums}
 .findingData .miniBars{margin-bottom:10px}
-.widthChart{display:grid;gap:8px}
 @media(max-width:900px){
 .findingBody{grid-template-columns:minmax(0,1fr);gap:16px}
 .findings article{padding:16px}

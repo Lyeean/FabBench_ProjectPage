@@ -298,11 +298,7 @@
   }
   chart(cards[0],'Mean CD error (nm) ↓',['SD-Adapter','MFNO'].map(m=>
     [m+' · Dice '+value('Process-OOD',m,3).toFixed(3),value('Process-OOD',m,6)]),60)
-  for(const [col,title,max] of [[5,'Edge placement error (nm) ↓',2.2],[6,'Mean CD error (nm) ↓',30]]){
-    chart(document.querySelector('.widthChart'),title,['SD-Adapter','Pix2Pix'].map(m=>
-      [m,value('Mask-OOD',m,col)]),max)
-  }
-  chart(cards[2],'Best defect-type macro F1 ↑',['ID','Process-OOD','Source-OOD'].map(k=>[k,bestF1(k)]),1,3)
+  chart(cards[1],'Best defect-type macro F1 ↑',['ID','Process-OOD','Source-OOD'].map(k=>[k,bestF1(k)]),1,3)
 })()
 
 ;(() => {

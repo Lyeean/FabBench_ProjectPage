@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FabBench · ICLR 2027</title>
 <meta name="description" content="Explore simulated resist profiles and generated SEM images across exposure dose, defocus and illumination in FabBench.">
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=37">
-<script src="trends.js?v=17" defer></script>
-<script src="app.js?v=21" defer></script>
+<link rel="icon" href="mark.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=42">
+<script src="app.js?v=24" defer></script>
 <script src="lithography.js?v=28" defer></script>
 <script src="profile.js?v=21" defer></script>
 <script src="construction.js?v=24" defer></script>
 <script src="scores.js?v=26" defer></script>
-<script src="results.js?v=34" defer></script>
+<script src="results.js?v=35" defer></script>
 <script src="assets/examples/cases.js" defer></script>
 <script src="composition.js?v=2" defer></script>
 </head>
 <body id="top">
 <nav aria-label="Contents"><div class="wrap">
-<a class="brand" href="#top"><img src="mark.svg" width="26" alt="">FabBench</a>
+<a class="brand" href="#top"><img src="mark.svg?v=3" width="32" height="32" alt="">FabBench</a>
 <button id="menu" aria-expanded="false" aria-controls="contents">Contents ☰</button>
 <div id="contents">
 <a href="#explorer">Process Explorer</a><a href="#construction">Dataset Construction</a><a href="#composition">Dataset Composition</a><a href="#evaluation">Evaluation</a><a href="#results">Model Comparison</a>
@@ -67,12 +66,12 @@
 <div class="tabs" role="group" aria-label="Vary one process parameter">
 <button aria-pressed="true">Exposure dose</button><button aria-pressed="false">Defocus</button><button aria-pressed="false">Source</button>
 </div></div>
-<p>Change one exposure setting at a time. Watch how the resist profile changes and where those changes appear in the generated SEM.</p>
+<p>Change one exposure setting at a time. Watch how the resist profile changes and where those changes appear in the rendered SEM.</p>
 <div class="viewer">
 <div class="display">
 <div class="settings">
 <h4>Process inputs <small id="family">MetalSet</small></h4>
-<label><img id="mask" src="assets/cell11214.png" alt="Input mask"><select id="pattern" aria-label="Input mask"><optgroup label="MetalSet"><option value="cell11193">cell11193</option><option value="cell10541">cell10541</option><option value="cell11214" selected>cell11214</option><option value="cell10381">cell10381</option><option value="cell10004">cell10004</option></optgroup><optgroup label="TestPattern"><option value="7">Split corners</option><option value="0">Corner routing</option><option value="1">Zigzag lines</option><option value="2">Contact array</option><option value="5">U-shaped line</option></optgroup></select></label>
+<label><img id="mask" src="assets/cell10541.png" alt="Input mask"><select id="pattern" aria-label="Input mask"><optgroup label="MetalSet"><option value="cell10541" selected>cell10541</option><option value="cell11193">cell11193</option><option value="cell10381">cell10381</option><option value="cell10004">cell10004</option></optgroup><optgroup label="TestPattern"><option value="7">Split corners</option><option value="0">Corner routing</option><option value="1">Zigzag lines</option><option value="2">Contact array</option><option value="5">U-shaped line</option></optgroup></select></label>
 <div data-param="source"><img id="sourceImage" src="assets/construction/0.17.png" alt="Quadrupole source"><span>Source <strong id="sourceValue">0.17</strong></span></div>
 <div data-param="focus"><svg viewBox="0 0 50 36"><path d="M3 4Q25 15 47 4 M4 7L46 31 M46 7L4 31" stroke="#8fb2ff" fill="none"/><path id="plane" d="M2 19H48" stroke="#54dfcb" stroke-width="3"/></svg><span>Defocus <strong id="focusValue">0 nm</strong></span></div>
 <div data-param="dose"><svg viewBox="0 0 50 36"><path stroke="#8ba0bc" d="M5 32H45"/><g id="bars" fill="#f7b660"></g></svg><span>Dose <strong id="doseValue">16 mJ/cm²</strong><select hidden id="focusDose" aria-label="Fixed exposure dose for defocus"><option value="16">16 mJ/cm²</option><option value="25">25 mJ/cm²</option></select></span></div>
@@ -123,8 +122,8 @@
 <button>Coat</button><button>Expose</button><button>Bake</button><button>Develop</button>
 </div>
 </div>
-<div class="pair"><video muted loop playsinline preload="auto" poster="assets/cell11214-dose.jpg?v=21" aria-label="Resist profile on the left and generated SEM on the right"></video>
-<b>Resist profile</b><b>Generated SEM</b>
+<div class="pair"><video muted loop playsinline preload="auto" poster="assets/cell10541-dose.jpg?v=21" aria-label="Resist profile on the left and rendered SEM on the right"></video>
+<b>Resist profile</b><b>Rendered SEM</b>
 <div id="lessonTitle"></div>
 <i class="transfer" aria-hidden="true">→</i><div class="legend">Top <span></span>Bottom</div>
 </div>
@@ -140,11 +139,6 @@
 </div>
 
 <div class="explain"><strong id="stageTitle"></strong><span id="stageInfo"></span></div>
-<div class="lesson">
-<div><h3>Reading the SEM</h3><p id="lessonText"></p><p id="takeaway"></p></div>
-<div class="trace"><div><strong id="measure"></strong><span id="reading"></span></div>
-<div id="curve"></div>
-</div></div>
 <p id="observation"></p>
 </section>
 <section id="construction">
@@ -161,7 +155,6 @@
 <label id="compare">Resist / SEM<input type="range" min="0" max="100" value="100" aria-label="SEM reveal in the rendering column"></label>
 </div>
 </div>
-<p class="caption">The layout search and neural network are schematic. The 3D view interpolates between simulated top and bottom contours. The final overhead view shows the original contours aligned to the SEM.</p>
 </section>
 <section id="composition">
 <h2>Dataset Composition</h2>
@@ -178,7 +171,6 @@
 </div>
 </div>
 <div id="splitExplanation"><strong></strong><span></span></div>
-<p class="caseHint">Select any example to enlarge its mask and SEM. As in <a href="FabBench.pdf#page=2" target="_blank">Figure 1(b) ↗</a>, the sectors identify the three shifts. Their sizes are schematic.</p>
 </div>
 <dialog id="caseZoom" aria-labelledby="zoomName">
 <div class="sampleTools"><strong id="zoomName"></strong><button id="closeCase" aria-label="Close enlarged case">✕</button></div>
@@ -219,17 +211,7 @@
 </div>
 </article>
 <article>
-<div class="findingHead"><b>02</b><h3>The best edge placement can still miss local widths</h3><span>Mask-OOD</span></div>
-<div class="findingBody">
-<div class="findingData">
-<p>SD-Adapter places edges most accurately on average. At the linewidth gauge, Pix2Pix cuts the mean error by 59%.</p>
-<a href="#results" data-find="Mask-OOD" data-metric="5">Compare edge errors ↓</a>
-</div>
-<div class="widthChart"></div>
-</div>
-</article>
-<article>
-<div class="findingHead"><b>03</b><h3>New illumination cuts the best defect-type macro F1 by 74%</h3><span>Process-OOD &amp; Source-OOD</span></div>
+<div class="findingHead"><b>02</b><h3>Geometric accuracy does not guarantee correct prediction of defect formation</h3><span>Process-OOD &amp; Source-OOD</span></div>
 <div class="findingBody">
 <div class="findingData">
 <p>Even the best model struggles to identify defect types under unseen process settings or illumination.</p>
@@ -242,7 +224,7 @@
 </div>
 </article>
 <article id="tradeoffs">
-<div class="findingHead"><b>04</b><h3>Model families lead on different metrics as conditions change</h3>
+<div class="findingHead"><b>03</b><h3>Model families lead on different metrics as conditions change</h3>
 <label>Split <select id="tradeSplit"></select></label></div>
 <p id="familyFinding" aria-live="polite"></p>
 <div id="familySummary"></div>

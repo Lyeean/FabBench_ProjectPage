@@ -7,15 +7,13 @@ The linked FabBench.pdf is the anonymous submission. When the camera-ready versi
 
 ## Process Explorer
 
-Except for MetalSet source sweeps, each frame pairs the simulator's top and bottom resist masks with the corresponding generated SEM target. The green top layer is drawn over the apricot bottom layer on an ivory background. Color indicates layer membership. The frames are discrete samples without interpolation, encoded at two conditions per second.
+Each frame pairs the simulator's top and bottom resist masks with the corresponding rendered SEM target. The green top layer is drawn over the apricot bottom layer on an ivory background. Color indicates layer membership. The frames are discrete samples without interpolation, encoded at two conditions per second.
 
-The exposure sweep runs from 10 to 40 mJ/cm² in steps of 3. Defocus runs from −28 to 28 nm in steps of 7. The quadrupole source parameter runs from 0.17 to 0.33 in steps of 0.02. Dose playback starts at 16 mJ/cm² with zero defocus. Defocus playback defaults to 16 mJ/cm² with an optional 25 mJ/cm² comparison. Both use a pole radius of 0.17 for MetalSet or 0.25 for TestPattern. The source sweep uses 16 mJ/cm² and 0 nm. MetalSet source sweeps compare a fixed 0.17 SEM against the selected SEM because only the 0.17 simulation layers are locally available.
+The exposure sweep runs from 10 to 40 mJ/cm² in steps of 3. Defocus runs from −28 to 28 nm in steps of 7. The quadrupole source parameter runs from 0.17 to 0.33 in steps of 0.02. Dose playback starts at 16 mJ/cm² with zero defocus. Defocus playback defaults to 16 mJ/cm² with an optional 25 mJ/cm² comparison. Both use a pole radius of 0.17 for MetalSet or 0.25 for TestPattern. The source sweep uses 16 mJ/cm² and 0 nm. Both panels use the selected pole radius.
 
-To regenerate the clips, install Pillow and FFmpeg with libx264 and libvpx-vp9. Run `python tools/build_videos.py /path/to/TestPattern`. The input directory must contain mask_images and source0.17 through source0.33 with resist_top, resist_down and target/sem_images. For the five MetalSet examples, add `--metal` to the same command. The sibling directories metal_set and source0.17_fix are required. The original dataset is not bundled.
+To regenerate the clips, install Pillow and FFmpeg with libx264 and libvpx-vp9. Run `python tools/build_videos.py /path/to/TestPattern`. The input directory must contain mask_images and source0.17 through source0.33 with resist_top, resist_down and target/sem_images. For the four MetalSet examples, add `--metal` to the same command. The sibling metal_set directory uses resist_top, resist_down and target/sem_images_fix under each source directory. Add --source-only to rebuild just the source sweeps. The original dataset is not bundled.
 
 The benchmark diagram comes from data_pipeline. The two evaluation examples use the enlarged panels of Figure 5 on page 10 of FabBench.pdf. Manrope is distributed under the included OFL.
-
-Rebuild the synchronized response curves with `python tools/build_trends.py /path/to/parameter_lithodata_home_7_6`. Dose uses the fraction of the cropped top layer covered by resist. Focus and source use the stored epe_top.epe_mean in pixels, a symmetric mean nearest-edge distance between the mask and top contour. The graphs describe these simulations at the sampled settings.
 
 ## Integrated lithography schematic
 

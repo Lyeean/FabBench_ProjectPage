@@ -16,7 +16,7 @@ cases = {
     "5": "MyLineEndInU",
 }
 cases.update(
-    {c: c for c in ["cell11193", "cell10541", "cell11214", "cell10381", "cell10004"]}
+    {c: c for c in ["cell11193", "cell10541", "cell10381", "cell10004"]}
 )
 
 
