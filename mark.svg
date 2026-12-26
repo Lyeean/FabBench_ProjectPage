@@ -1,13 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <clipPath id="wafer">
-      <path d="M17.5 38.84a19 19 0 1 1 5 0L20 36Z"/>
-    </clipPath>
+    <linearGradient id="sem" x2="1" y2=".45">
+      <stop stop-color="#343434"/>
+      <stop offset="1" stop-color="#696969"/>
+    </linearGradient>
+    <path id="edges" d="M33 13h10a3.5 3.5 0 0 1 0 7H33m0 8h17a3.5 3.5 0 0 1 0 7H33m0 8h11a3.5 3.5 0 0 1 0 7H33"/>
   </defs>
-  <g clip-path="url(#wafer)">
-    <rect width="40" height="40" fill="#48634e"/>
-    <path fill="#779680" d="M0 0H40V8H0ZM0 8H16V16H0ZM0 16H8V24H0Z"/>
-    <path fill="#deb14c" d="M24 8H32V16H24Z"/>
-    <path fill="none" stroke="#fffefa" stroke-width="1.4" d="M8 0V40M16 0V40M24 0V40M32 0V40M0 8H40M0 16H40M0 24H40M0 32H40"/>
+  <circle cx="32" cy="32" r="31.5" fill="#fffefa"/>
+  <g fill="none" stroke-width="4.5" transform="rotate(-112 32 32)">
+    <circle cx="32" cy="32" r="29.5" stroke="#cbb9a6" stroke-dasharray="44 142"/>
+    <circle cx="32" cy="32" r="29.5" stroke="#aabda3" stroke-dasharray="44 142" transform="rotate(90 32 32)"/>
+    <circle cx="32" cy="32" r="29.5" stroke="#e3a483" stroke-dasharray="44 142" transform="rotate(180 32 32)"/>
+    <circle cx="32" cy="32" r="29.5" stroke="#deb14c" stroke-dasharray="44 142" transform="rotate(270 32 32)"/>
+  </g>
+  <path fill="#090909" d="M32 6a26 26 0 0 0 0 52Z"/>
+  <path fill="url(#sem)" d="M32 6a26 26 0 0 1 0 52Z"/>
+  <path fill="#fff" d="M19 13h13v6h-8v4h-5ZM12 28h20v6H18v6h-6ZM17 44h7v-6h5v12H17Z"/>
+  <g fill="none">
+    <use href="#edges" stroke="#292929" stroke-width="5"/>
+    <use href="#edges" stroke="#fafafa" stroke-width="2.6"/>
+    <path d="M32 6v52" stroke="#fffefa" stroke-width="2"/>
   </g>
 </svg>

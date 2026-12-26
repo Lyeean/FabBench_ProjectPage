@@ -30,9 +30,11 @@ function show(i) {
   $('output').textContent = mode.value(i)+' '+mode.unit
   slider.setAttribute('aria-valuetext', $('output').textContent)
 }
+let playbackFrame
 function update() {
+  if(video.paused) return
   show(Math.min(mode.count-1,Math.floor(video.currentTime*2)))
-  if(!video.paused) requestAnimationFrame(update)
+  playbackFrame = requestAnimationFrame(update)
 }
 function toggle(state) {
   running = state
@@ -42,9 +44,11 @@ function toggle(state) {
   play.setAttribute('aria-label',state?'Pause':'Play')
 }
 let pending, objectURL
-async function load(index) {
+async function load(index, autoplay = running) {
+  running = autoplay
   pending?.abort()
   const request = pending = new AbortController()
+  cancelAnimationFrame(playbackFrame)
   video.pause()
   video.onloadedmetadata = null
   video.removeAttribute('src')
@@ -94,9 +98,13 @@ async function load(index) {
     if (!request.signal.aborted) video.src = src
   }
 }
-video.onplay=update
+video.onplay=()=>{
+  cancelAnimationFrame(playbackFrame)
+  update()
+}
 video.onerror=()=>{toggle(false);$('#observation').textContent='Playback unavailable. Showing the starting process setting.'}
-tabs.forEach((tab,index)=>tab.onclick=()=>load(index))
+// Selecting a sweep starts it even after scrubbing or inspecting a process step.
+tabs.forEach((tab,index)=>tab.onclick=()=>load(index,true))
 focusDose.onchange=()=>load(1)
 pattern.onchange=()=>load(modes.indexOf(mode))
 $('#speed').onchange=e=>video.playbackRate=Number(e.target.value)
